@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="SAl0H6tnMX7rquzD9-XHKha7YY18W9qIXJzJULlmrjU" />
+    <title>AI MODE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- خط جميل من قوقل (اختياري) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ========== RESET ========== */
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:"Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:#050816;
+  color:#f5f5f5;
+  line-height:1.7;
+  direction: rtl;
+}
+
+a{ text-decoration:none; color:inherit; }
+
+/* ========== LAYOUT ========== */
+.container{
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 16px;
+}
+
+/* ========== HEADER ========== */
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  background:rgba(5,8,22,.9);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 0;
+}
+
+/* Brand */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 14px;
+  border-radius:14px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+  backdrop-filter: blur(10px);
+  white-space:nowrap;
+}
+
+.brand-icon{
+  width:34px;
+  height:34px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg, rgba(56,189,248,.25), rgba(99,102,241,.18));
+  border:1px solid rgba(56,189,248,.35);
+}
+
+.ai-icon{
+  width:20px;
+  height:20px;
+  fill:#38bdf8;
+  filter:drop-shadow(0 0 6px rgba(56,189,248,.55));
+}
+
+.brand-text{
+  font-weight:800;
+  letter-spacing:.6px;
+  font-size:1.05rem;
+  color:#fff;
+  text-shadow:0 2px 14px rgba(56,189,248,.25);
+}
+
+/* Nav */
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:10px;
+  margin:0;
+  padding:0;
+  align-items:center;
+}
+
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border-radius:999px;
+  text-decoration:none;
+  color:#e5e7eb;
+  transition:color .25s ease, background .25s ease, border-color .25s ease;
+}
+
+.nav-icon{
+  width:18px;
+  height:18px;
+  fill:#38bdf8;
+  transition:transform .25s ease, fill .25s ease;
+}
+
+.nav-item:hover{
+  color:#38bdf8;
+}
+
+.nav-item:hover .nav-icon{
+  transform:translateY(-2px);
+  fill:#22d3ee;
+}
+
+/* Instagram item */
+.instagram-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+}
+
+.ig-icon{
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: radial-gradient(circle at 30% 107%,
+    #fdf497 0%, #fdf497 5%,
+    #fd5949 45%, #d6249f 60%,
+    #285AEB 90%);
+}
+
+.ig-icon svg{ width:16px; height:16px; fill:#fff; }
+
+.ig-text{
+  color:#fff;
+  font-weight:600;
+  font-size:.95rem;
+  text-transform:capitalize;
+}
+
+.instagram-item:hover .ig-icon{
+  transform:scale(1.08);
+  transition:.2s ease;
+}
+
+/* ========== HERO ========== */
+.hero{
+  padding:60px 0 40px;
+}
+
+/* ✅ هنا الحل النهائي: Grid يخلي الأمثلة "يسار الشاشة" حتى مع RTL */
+.hero-grid{
+  display:grid;
+  grid-template-columns: 0.9fr 1.1fr;  /* يسار: أمثلة / يمين: نص */
+  gap:24px;
+  align-items:start;
+}
+
+/* الأمثلة = العمود الأول (يسار) */
+.hero-examples{
+  grid-column:1;
+}
+
+/* النص = العمود الثاني (يمين) */
+.hero-right{
+  grid-column:2;
+}
+
+/* Badge + title */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:rgba(56,189,248,.10);
+  border:1px solid rgba(56,189,248,.40);
+  font-size:.8rem;
+  margin-bottom:12px;
+}
+
+.badge-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#22c55e;
+}
+
+.hero h1{
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+  margin-bottom:14px;
+  line-height:1.25;
+}
+
+.gradient-text{
+  background:linear-gradient(135deg, #38bdf8, #22c55e, #f97316);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  color:#cbd5f5;
+  font-size:.98rem;
+  margin-bottom:24px;
+}
+
+/* Buttons */
+.hero-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 18px;
+  border-radius:999px;
+  font-size:.95rem;
+  cursor:pointer;
+  border:1px solid transparent;
+  transition:all .18s ease;
+  white-space:nowrap;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color:#0b1120;
+  font-weight:600;
+}
+
+.btn-primary:hover{ filter:brightness(1.08); transform:translateY(-1px); }
+
+.btn-outline{
+  background:transparent;
+  border-color:rgba(148,163,184,.7);
+  color:#e5e7eb;
+}
+
+.btn-outline:hover{
+  border-color:#38bdf8;
+  background:rgba(15,23,42,.9);
+}
+
+/* Examples Card */
+.examples-card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(120,180,255,.25);
+  border-radius:18px;
+  padding:18px;
+  backdrop-filter: blur(10px);
+}
+
+.examples-card h3{
+  margin:0 0 10px;
+  font-size:1rem;
+}
+
+.examples-card ul{
+  margin:0;
+  padding-right:18px;
+  line-height:1.9;
+  color:rgba(255,255,255,.9);
+  font-size:.95rem;
+}
+
+/* ========== SECTIONS ========== */
+section{ padding:40px 0; }
+
+h2.section-title{ font-size:1.6rem; margin-bottom:8px; }
+
+.section-subtitle{
+  font-size:.9rem;
+  color:#9ca3af;
+  margin-bottom:28px;
+}
+
+/* Services */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+  gap:18px;
+}
+
+.service-card{
+  background: radial-gradient(circle at 0 0, rgba(56,189,248,.15), transparent 55%), #020617;
+  border-radius:18px;
+  padding:18px 16px 16px;
+  border:1px solid rgba(148,163,184,.35);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.service-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 18px 32px rgba(15,23,42,.9);
+  border-color:#38bdf8;
+}
+
+.service-icon{
+  width:40px;
+  height:40px;
+  border-radius:14px;
+  background:radial-gradient(circle at 0 0, #38bdf8, #0f172a);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:12px;
+}
+
+.service-icon svg{ width:22px; height:22px; fill:#e5f3ff; }
+
+.service-card h3{ font-size:1rem; margin-bottom:6px; }
+
+.service-card p{ font-size:.9rem; color:#cbd5f5; margin-bottom:12px; }
+
+.service-tag{
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:.78rem;
+  background:rgba(15,23,42,.9);
+  border:1px solid rgba(148,163,184,.6);
+  color:#e5e7eb;
+}
+
+/* Pricing */
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+  gap:18px;
+}
+
+.pricing-card{
+  background:#020617;
+  border-radius:18px;
+  padding:18px 16px;
+  border:1px solid rgba(148,163,184,.35);
+  position:relative;
+}
+
+.pricing-card.featured{
+  border-color:#38bdf8;
+  box-shadow:0 14px 34px rgba(37,99,235,.5);
+}
+
+.pricing-badge{
+  position:absolute;
+  top:12px;
+  left:16px;
+  padding:3px 9px;
+  font-size:.75rem;
+  border-radius:999px;
+  background:linear-gradient(135deg, #22c55e, #16a34a);
+  color:#022c22;
+}
+
+.pricing-title{ font-size:1rem; margin-bottom:4px; }
+
+.pricing-note{ font-size:.8rem; color:#9ca3af; margin-bottom:10px; }
+
+.pricing-features{
+  list-style:none;
+  display:grid;
+  gap:5px;
+  font-size:.9rem;
+  margin-bottom:12px;
+}
+
+.pricing-features li::before{
+  content:"•";
+  margin-left:4px;
+  color:#38bdf8;
+}
+
+/* Contact */
+.contact-grid{
+  display:grid;
+  grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr);
+  gap:22px;
+}
+
+.contact-info{ font-size:.92rem; color:#cbd5f5; }
+
+.contact-highlight{ font-size:1rem; margin-bottom:8px; }
+
+form{ display:grid; gap:10px; }
+
+label{ font-size:.85rem; color:#e5e7eb; }
+
+input, textarea{
+  width:100%;
+  border-radius:10px;
+  border:1px solid rgba(148,163,184,.5);
+  padding:8px 10px;
+  background:rgba(15,23,42,.9);
+  color:#f9fafb;
+  font-family:inherit;
+  font-size:.9rem;
+}
+
+textarea{ min-height:110px; resize:vertical; }
+
+input:focus, textarea:focus{
+  outline:none;
+  border-color:#38bdf8;
+  box-shadow:0 0 0 1px rgba(56,189,248,.4);
+}
+
+/* Form status */
+.form-status{ margin-top:8px; font-size:.85rem; min-height:1.2em; }
+.form-status.success{ color:#22c55e; }
+.form-status.error{ color:#f97316; }
+
+/* Order steps */
+.order-steps{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:6px 0 18px;
+}
+
+.order-step{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 12px;
+  border-radius:999px;
+  background:rgba(15,23,42,.9);
+  border:1px solid rgba(148,163,184,.6);
+  font-size:.82rem;
+  color:#e5e7eb;
+  white-space:nowrap;
+}
+
+/* Footer */
+footer{
+  border-top:1px solid rgba(148,163,184,.35);
+  padding:16px 0 22px;
+  margin-top:20px;
+  font-size:.82rem;
+  color:#9ca3af;
+}
+
+.footer-inner{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:8px;
+  align-items:center;
+}
+
+.footer-social{ display:flex; gap:12px; }
+.footer-social a{ font-size:.9rem; color:#e5e7eb; }
+.footer-social a:hover{ color:#38bdf8; }
+
+/* ========== REVEAL ========== */
+.reveal{
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .6s ease, transform .6s ease;
+  will-change:opacity, transform;
+}
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+@media (prefers-reduced-motion: reduce){
+  .reveal, .reveal.show{ transition:none; transform:none; opacity:1; }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px){
+  .hero-grid{
+    grid-template-columns:1fr;
+  }
+  .hero-examples, .hero-right{
+    grid-column:auto;
+  }
+  .contact-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width: 720px){
+  nav ul{ display:none; }
+  header{ position:static; }
+}
+
+@media (max-width: 480px){
+  .hero{ padding-top:34px; }
+}
+/* ===== Examples Card (Upgrade) ===== */
+.examples-card{
+  position: relative;
+  padding: 20px 20px 18px;
+  border-radius: 20px;
+
+  /* Glass look */
+  background:
+    radial-gradient(1200px 300px at 20% 0%, rgba(56,189,248,.18), transparent 55%),
+    radial-gradient(900px 260px at 100% 100%, rgba(99,102,241,.14), transparent 55%),
+    rgba(255,255,255,.05);
+
+  border: 1px solid rgba(148,163,184,.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 18px 45px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.08);
+
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  overflow: hidden;
+}
+
+/* Glow line */
+.examples-card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: linear-gradient(135deg,
+    rgba(56,189,248,.35),
+    rgba(34,197,94,.18),
+    rgba(249,115,22,.15)
+  );
+  opacity: .18;
+  filter: blur(16px);
+  pointer-events:none;
+}
+
+/* Hover */
+.examples-card:hover{
+  transform: translateY(-4px);
+  border-color: rgba(56,189,248,.55);
+  box-shadow:
+    0 26px 60px rgba(0,0,0,.45),
+    0 0 0 1px rgba(56,189,248,.22) inset;
+}
+
+/* Title */
+.examples-card h3{
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: .2px;
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* small pill behind title */
+.examples-card h3::before{
+  content:"✨";
+  width: 30px;
+  height: 30px;
+  display:grid;
+  place-items:center;
+  border-radius: 12px;
+  background: rgba(56,189,248,.14);
+  border: 1px solid rgba(56,189,248,.28);
+  box-shadow: 0 10px 22px rgba(56,189,248,.10);
+}
+
+/* List */
+.examples-card ul{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+/* Items */
+.examples-card li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color: rgba(255,255,255,.92);
+  font-size: .95rem;
+  line-height: 1.7;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(15,23,42,.35);
+  border: 1px solid rgba(148,163,184,.14);
+}
+
+/* Check icon */
+.examples-card li::before{
+  content:"✓";
+  width: 22px;
+  height: 22px;
+  display:grid;
+  place-items:center;
+  border-radius: 999px;
+  background: rgba(34,197,94,.14);
+  border: 1px solid rgba(34,197,94,.28);
+  color: #22c55e;
+  font-weight: 900;
+  flex: 0 0 22px;
+}
+
+/* responsive spacing */
+@media (max-width: 900px){
+  .examples-card{ padding: 18px 16px; }
+  .examples-card li{ font-size: .93rem; }
+}
+/* ===== Examples Card: MORE LIVELY (put at very end) ===== */
+.examples-card{
+  animation: exFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes exFloat{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-6px); }
+}
+
+/* moving shine */
+.examples-card::after{
+  content:"";
+  position:absolute;
+  inset:-60% -80%;
+  background: linear-gradient(120deg,
+    transparent 40%,
+    rgba(255,255,255,.18) 50%,
+    transparent 60%
+  );
+  transform: translateX(-120%) rotate(8deg);
+  animation: exShine 3.4s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes exShine{
+  0%{ transform: translateX(-120%) rotate(8deg); opacity: 0; }
+  20%{ opacity: .75; }
+  45%{ opacity: 0; }
+  100%{ transform: translateX(120%) rotate(8deg); opacity: 0; }
+}
+
+/* breathing glow border */
+.examples-card{
+  box-shadow:
+    0 18px 45px rgba(0,0,0,.38),
+    0 0 0 1px rgba(56,189,248,.18) inset;
+}
+
+.examples-card:hover{
+  animation-play-state: paused; /* يثبت عند المرور */
+}
+
+.examples-card:hover{
+  box-shadow:
+    0 26px 60px rgba(0,0,0,.48),
+    0 0 22px rgba(56,189,248,.20),
+    0 0 38px rgba(99,102,241,.14),
+    0 0 0 1px rgba(56,189,248,.28) inset;
+}
+
+/* items become more dynamic */
+.examples-card li{
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+
+.examples-card li:hover{
+  transform: translateX(-6px);
+  background: rgba(15,23,42,.55);
+  border-color: rgba(56,189,248,.28);
+}
+
+/* check icon pop */
+.examples-card li::before{
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.examples-card li:hover::before{
+  transform: scale(1.12);
+  box-shadow: 0 0 14px rgba(34,197,94,.22);
+}
+
+/* title pulse */
+.examples-card h3::before{
+  animation: exPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes exPulse{
+  0%,100%{ transform: scale(1); filter: brightness(1); }
+  50%{ transform: scale(1.08); filter: brightness(1.15); }
+}
+
+/* entrance if reveal is used */
+.reveal.show .examples-card{
+  animation: exEnter .7s ease-out both, exFloat 4.2s ease-in-out .8s infinite;
+}
+
+@keyframes exEnter{
+  from{ opacity:0; transform: translateY(18px) scale(.98); filter: blur(6px); }
+  to{ opacity:1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .examples-card, .examples-card::after, .examples-card h3::before{
+    animation: none !important;
+  }
+}
+/* ========== SUPER LIVELY EXAMPLES CARD (PUT LAST) ========== */
+.examples-card{
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+
+  /* خلفية أعمق */
+  background:
+    radial-gradient(circle at 20% 20%, rgba(56,189,248,.18), transparent 55%),
+    radial-gradient(circle at 90% 10%, rgba(99,102,241,.16), transparent 60%),
+    radial-gradient(circle at 70% 90%, rgba(34,197,94,.10), transparent 55%),
+    rgba(255,255,255,0.06);
+
+  border: 1px solid rgba(120,180,255,0.28);
+  backdrop-filter: blur(12px);
+
+  /* نيون متغير */
+  box-shadow:
+    0 22px 60px rgba(0,0,0,.45),
+    0 0 24px rgba(56,189,248,.16),
+    0 0 44px rgba(99,102,241,.10),
+    0 0 0 1px rgba(56,189,248,.22) inset;
+
+  transform: translateZ(0);
+  animation: exFloat 3.4s ease-in-out infinite, exGlow 2.8s ease-in-out infinite;
+}
+
+/* طفو */
+@keyframes exFloat{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-8px); }
+}
+
+/* نبض نيون */
+@keyframes exGlow{
+  0%,100%{
+    box-shadow:
+      0 22px 60px rgba(0,0,0,.45),
+      0 0 18px rgba(56,189,248,.14),
+      0 0 34px rgba(99,102,241,.10),
+      0 0 0 1px rgba(56,189,248,.20) inset;
+    border-color: rgba(120,180,255,0.25);
+  }
+  50%{
+    box-shadow:
+      0 28px 75px rgba(0,0,0,.52),
+      0 0 34px rgba(56,189,248,.24),
+      0 0 60px rgba(99,102,241,.18),
+      0 0 0 1px rgba(56,189,248,.30) inset;
+    border-color: rgba(120,180,255,0.36);
+  }
+}
+
+/* ستارز/نويز خفيف يتحرك */
+.examples-card::before{
+  content:"";
+  position:absolute;
+  inset:-40%;
+  background:
+    radial-gradient(circle, rgba(255,255,255,.16) 1px, transparent 2px) 0 0/26px 26px,
+    radial-gradient(circle, rgba(56,189,248,.18) 1px, transparent 2px) 10px 14px/34px 34px,
+    radial-gradient(circle, rgba(99,102,241,.14) 1px, transparent 2px) 20px 8px/42px 42px;
+  opacity:.35;
+  filter: blur(.2px);
+  animation: exStars 10s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes exStars{
+  from{ transform: translate3d(-20px,-10px,0); }
+  to{ transform: translate3d(30px,18px,0); }
+}
+
+/* شعاع لمعان قوي */
+.examples-card::after{
+  content:"";
+  position:absolute;
+  inset:-70% -90%;
+  background: linear-gradient(120deg,
+    transparent 35%,
+    rgba(255,255,255,.22) 48%,
+    rgba(56,189,248,.18) 52%,
+    transparent 65%
+  );
+  transform: translateX(-120%) rotate(10deg);
+  animation: exShine 2.4s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes exShine{
+  0%{ transform: translateX(-120%) rotate(10deg); opacity: 0; }
+  18%{ opacity: .95; }
+  45%{ opacity: 0; }
+  100%{ transform: translateX(120%) rotate(10deg); opacity: 0; }
+}
+
+/* عنوان: وميض ناعم + خط سفلي متحرك */
+.examples-card h3{
+  position: relative;
+  text-shadow: 0 0 18px rgba(56,189,248,.22);
+  animation: exTitleGlow 2.2s ease-in-out infinite;
+}
+
+@keyframes exTitleGlow{
+  0%,100%{ filter: brightness(1); }
+  50%{ filter: brightness(1.18); }
+}
+
+.examples-card h3::after{
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:-8px;
+  width: 64%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(56,189,248,.75), rgba(99,102,241,.55), transparent);
+  animation: exLine 2.6s ease-in-out infinite;
+  opacity:.9;
+}
+
+@keyframes exLine{
+  0%{ transform: translateX(18px); opacity:.35; }
+  50%{ transform: translateX(-12px); opacity:1; }
+  100%{ transform: translateX(18px); opacity:.35; }
+}
+
+/* عناصر القائمة: هافر “حي” */
+.examples-card ul{
+  margin-top: 10px;
+}
+
+.examples-card li{
+  position: relative;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.examples-card li:hover{
+  transform: translateX(-8px) scale(1.01);
+  background: rgba(15,23,42,.58);
+  border-color: rgba(56,189,248,.28);
+  box-shadow: 0 10px 24px rgba(0,0,0,.25);
+}
+
+/* نقطة القائمة: تتحول لنبضة */
+.examples-card li::before{
+  content:"";
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-left: 10px;
+  background: radial-gradient(circle at 30% 30%, #22c55e, #0ea5e9);
+  box-shadow: 0 0 14px rgba(34,197,94,.22);
+  transform: translateY(1px);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+.examples-card li:hover::before{
+  transform: translateY(1px) scale(1.15);
+  box-shadow: 0 0 22px rgba(56,189,248,.28), 0 0 22px rgba(34,197,94,.18);
+  filter: brightness(1.1);
+}
+
+/* Hover على الكرت كله (قوي) */
+.examples-card:hover{
+  transform: translateY(-10px) scale(1.01);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .examples-card, .examples-card::before, .examples-card::after, .examples-card h3{
+    animation: none !important;
+  }
+}
+/* ===== Lively Glow Gradient Text ===== */
+.gradient-text{
+  background: linear-gradient(
+    90deg,
+    #38bdf8,
+    #22c55e,
+    #facc15,
+    #38bdf8
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* توهج */
+  text-shadow:
+    0 0 10px rgba(56,189,248,.35),
+    0 0 20px rgba(34,197,94,.25),
+    0 0 35px rgba(250,204,21,.18);
+
+  animation:
+    gradientFlow 4s ease infinite,
+    glowPulse 2.6s ease-in-out infinite;
+}
+
+/* حركة التدرج */
+@keyframes gradientFlow{
+  0%   { background-position:   0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position:   0% 50%; }
+}
+
+/* نبض التوهج */
+@keyframes glowPulse{
+  0%,100%{
+    filter: brightness(1);
+    text-shadow:
+      0 0 10px rgba(56,189,248,.35),
+      0 0 20px rgba(34,197,94,.25),
+      0 0 35px rgba(250,204,21,.18);
+  }
+  50%{
+    filter: brightness(1.2);
+    text-shadow:
+      0 0 18px rgba(56,189,248,.6),
+      0 0 32px rgba(34,197,94,.45),
+      0 0 55px rgba(250,204,21,.35);
+  }
+}
+
+/* احترام تقليل الحركة */
+@media (prefers-reduced-motion: reduce){
+  .gradient-text{
+    animation: none;
+  }
+}
+/* ===== CYBER BRAND ICON ===== */
+.brand-icon{
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(56,189,248,.25), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgba(167,139,250,.22), transparent 55%),
+    rgba(2,6,23,.75);
+  border: 1px solid rgba(56,189,248,.35);
+  box-shadow:
+    0 0 0 1px rgba(56,189,248,.12),
+    0 14px 38px rgba(0,0,0,.35),
+    0 0 22px rgba(56,189,248,.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-icon::after{
+  content:"";
+  position:absolute;
+  inset:-40%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(56,189,248,.0),
+    rgba(56,189,248,.35),
+    rgba(167,139,250,.25),
+    rgba(34,197,94,.18),
+    rgba(56,189,248,.0)
+  );
+  animation: spinGlow 3.8s linear infinite;
+  filter: blur(10px);
+  opacity: .75;
+}
+
+@keyframes spinGlow{
+  to{ transform: rotate(360deg); }
+}
+
+.ai-mark{
+  width: 26px;
+  height: 26px;
+  position: relative;
+  z-index: 1;
+  fill: none;
+}
+
+.ai-mark .ring{
+  stroke: rgba(226,232,240,.85);
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 8px rgba(56,189,248,.45));
+}
+
+.ai-mark .r1{ opacity: .95; }
+.ai-mark .r2{
+  opacity: .55;
+  stroke-linecap: round;
+  stroke-dasharray: 120 32;
+  animation: dashMove 2.4s linear infinite;
+}
+
+@keyframes dashMove{
+  to{ stroke-dashoffset: -152; }
+}
+
+.ai-mark .core{
+  fill: rgba(56,189,248,.95);
+  filter:
+    drop-shadow(0 0 10px rgba(56,189,248,.85))
+    drop-shadow(0 0 22px rgba(167,139,250,.35));
+  animation: corePulse 1.9s ease-in-out infinite;
+}
+
+@keyframes corePulse{
+  0%,100%{ transform: scale(1); opacity: .95; }
+  50%{ transform: scale(1.12); opacity: 1; }
+}
+
+.ai-mark .dot{
+  fill: rgba(34,197,94,.95);
+  filter: drop-shadow(0 0 10px rgba(34,197,94,.55));
+  opacity: .9;
+}
+
+.ai-mark .d1{ animation: dotBlink 2.2s ease-in-out infinite; }
+.ai-mark .d2{ animation: dotBlink 2.2s ease-in-out infinite .6s; }
+
+@keyframes dotBlink{
+  0%,100%{ opacity:.35; }
+  50%{ opacity: 1; }
+}
+
+/* Hover يعطي “سايبر” أقوى */
+.brand:hover .brand-icon{
+  box-shadow:
+    0 0 0 1px rgba(56,189,248,.22),
+    0 18px 48px rgba(0,0,0,.45),
+    0 0 30px rgba(56,189,248,.28);
+  transform: translateY(-1px);
+}
+/* ===== BRAND CONTAINER ===== */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 16px;
+  position: relative;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0, 180, 255, 0.15),
+      rgba(0, 255, 180, 0.12),
+      rgba(120, 0, 255, 0.12)
+    );
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(120, 200, 255, 0.25);
+  box-shadow:
+    0 0 25px rgba(0, 180, 255, 0.25),
+    inset 0 0 20px rgba(0, 255, 200, 0.08);
+  overflow: hidden;
+}
+
+/* توهج متحرك ناعم */
+.brand::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(0, 220, 255, 0.35),
+    rgba(120, 0, 255, 0.35),
+    transparent
+  );
+  animation: brandGlow 6s linear infinite;
+  opacity: 0.6;
+}
+
+.brand > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes brandGlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.brand-text {
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #e9faff;
+  text-shadow:
+    0 0 6px rgba(0, 200, 255, 0.8),
+    0 0 14px rgba(120, 0, 255, 0.6);
+}
+.brand-icon svg {
+  filter: drop-shadow(0 0 8px rgba(0, 200, 255, 0.8));
+  animation: iconPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+/* ===== Instagram Cyber Button ===== */
+.instagram-item{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 18px;
+  border-radius: 999px;
+
+  font-weight: 600;
+  letter-spacing: .3px;
+  color: #fff !important;
+  text-decoration: none;
+
+  background:
+    linear-gradient(135deg,
+      #833ab4,
+      #fd1d1d,
+      #fcb045
+    );
+
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.12),
+    0 0 20px rgba(253,29,29,0.25);
+
+  transition: all .35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* توهج داخلي ناعم */
+.instagram-item::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: radial-gradient(
+    circle at top right,
+    rgba(255,255,255,0.35),
+    transparent 60%
+  );
+  opacity:.6;
+}
+
+/* Hover */
+.instagram-item:hover{
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.2),
+    0 0 30px rgba(252,176,69,0.55),
+    0 0 60px rgba(131,58,180,0.35);
+}
+
+/* أيقونة */
+.instagram-item .ig-icon{
+  font-size: 1.1rem;
+   
+}
+
+/* النص */
+.instagram-item .ig-text{
+  font-size: .95rem;
+}
+
+ /* Instagram - clean & premium */
+.instagram-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  padding: 9px 16px;
+  border-radius: 999px;
+
+  color:#fff !important;
+  text-decoration:none;
+  font-weight:600;
+
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(10px);
+
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.instagram-item .ig-icon{
+  width:28px;
+  height:28px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background: radial-gradient(circle at 30% 107%,
+    #fdf497 0%, #fdf497 6%,
+    #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  box-shadow: 0 8px 18px rgba(214,36,159,.18);
+}
+
+.instagram-item .ig-icon svg{
+  width:16px;
+  height:16px;
+  fill:#fff;
+}
+
+.instagram-item .ig-text{
+  font-size:.95rem;
+  opacity:.95;
+}
+
+.instagram-item:hover{
+  transform: translateY(-1px);
+  border-color: rgba(255,255,255,.22);
+  background: rgba(255,255,255,.085);
+  box-shadow:
+    0 10px 26px rgba(0,0,0,.28),
+    0 0 0 1px rgba(255,255,255,.06);
+}
+
+.instagram-item:hover .ig-icon{
+  box-shadow: 0 10px 22px rgba(214,36,159,.28);
+}
+/* Contact nav item – option 2 */
+.contact-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  padding:6px 14px;
+  border-radius:999px;
+
+  color:#eaf2ff;
+  font-weight:600;
+  font-size:.95rem;
+
+  background: rgba(120,160,255,.10);
+  border:1px solid rgba(120,160,255,.28);
+  backdrop-filter: blur(10px);
+
+  transition: all .18s ease;
+}
+
+.contact-icon{
+  width:16px;
+  height:16px;
+  fill:#9fd6ff;
+}
+
+.contact-item:hover{
+  background: rgba(120,160,255,.18);
+  box-shadow: 0 8px 20px rgba(120,160,255,.22);
+  transform: translateY(-1px);
+}
+
+.contact-item:hover .contact-icon{
+  fill:#ffffff;
+}
+/* ==== Lively Background (safe + modern) ==== */
+body{
+  background:
+    radial-gradient(900px 500px at 85% 20%, rgba(56,189,248,.16), transparent 60%),
+    radial-gradient(800px 520px at 15% 30%, rgba(99,102,241,.14), transparent 62%),
+    radial-gradient(900px 520px at 55% 85%, rgba(34,197,94,.10), transparent 62%),
+    linear-gradient(180deg, #050816 0%, #040815 60%, #030712 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Glow blobs */
+body::before, body::after{
+  content:"";
+  position: fixed;
+  inset: -20vmax;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(70px);
+  opacity: .55;
+  transform: translate3d(0,0,0);
+}
+
+body::before{
+  background:
+    radial-gradient(circle at 30% 30%, rgba(56,189,248,.40), transparent 55%),
+    radial-gradient(circle at 70% 60%, rgba(99,102,241,.30), transparent 55%),
+    radial-gradient(circle at 50% 85%, rgba(34,197,94,.18), transparent 55%);
+  animation: bgFloat1 14s ease-in-out infinite;
+}
+
+body::after{
+  background:
+    radial-gradient(circle at 75% 25%, rgba(249,115,22,.18), transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(56,189,248,.16), transparent 55%);
+  animation: bgFloat2 18s ease-in-out infinite;
+}
+
+@keyframes bgFloat1{
+  0%,100%{ transform: translate(-2%, -1%) scale(1); }
+  50%{ transform: translate(2%, 2%) scale(1.03); }
+}
+@keyframes bgFloat2{
+  0%,100%{ transform: translate(2%, 1%) scale(1); }
+  50%{ transform: translate(-2%, -2%) scale(1.04); }
+}
+
+/* Optional: subtle noise for richness */
+body{
+  background-blend-mode: screen, screen, screen, normal;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  body::before, body::after{ animation: none !important; }
+}
+/* تكبير عنوان "يمكنك التواصل عبر" */
+.contact-title{
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* تكبير النص الذي تحته */
+.contact-info li{
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+.lang-switch {
+  background: rgba(120, 180, 255, 0.12);
+  border: 1px solid rgba(120, 180, 255, 0.35);
+  color: #cfe7ff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lang-switch:hover {
+  background: rgba(120, 180, 255, 0.22);
+  box-shadow: 0 0 12px rgba(120, 180, 255, 0.35);
+}
+</style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+      <div class="container navbar">
+        <button class="lang-switch" id="langToggle" type="button">EN</button>
+  
+        <div class="brand">
+          <div class="brand-icon">
+            <svg class="ai-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <path class="ring r1" d="M32 10c12.7 0 23 9.9 23 22s-10.3 22-23 22S9 44.1 9 32 19.3 10 32 10z"/>
+              <path class="ring r2" d="M14 22c6-8 17-12 28-9s19 12 19 23-8 21-19 23-22-1-28-9"/>
+              <circle class="core" cx="32" cy="32" r="7"/>
+              <circle class="dot d1" cx="50" cy="26" r="2.6"/>
+              <circle class="dot d2" cx="18" cy="40" r="2.2"/>
+            </svg>
+          </div>
+          <span class="brand-text" data-text="AI MODE" id="brandName">AI MODE</span>
+        </div>
+  
+        <nav>
+          <ul class="nav-links">
+            <li>
+              <a href="https://www.instagram.com/ai_mode01" target="_blank" rel="noopener"
+                 class="nav-item instagram-item">
+                <span class="ig-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2c1.65 0 3 1.35 3 3v10c0 1.65-1.35 3-3 3H7c-1.65 0-3-1.35-3-3V7c0-1.65 1.35-3 3-3h10zm-5 3.5A4.5 4.5 0 1 0 16.5 12 4.51 4.51 0 0 0 12 7.5zm0 7.4A2.9 2.9 0 1 1 14.9 12 2.9 2.9 0 0 1 12 14.9zM17.25 6.3a1.05 1.05 0 1 0 1.05 1.05 1.05 1.05 0 0 0-1.05-1.05z"/>
+                  </svg>
+                </span>
+                <span class="ig-text" id="navInstagramText">Instagram</span>
+              </a>
+            </li>
+  
+            <li>
+              <a href="#services" class="nav-item">
+                <svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M4 6h16v12H4zM2 4v16h20V4z"/></svg>
+                <span id="navServices">الخدمات</span>
+              </a>
+            </li>
+  
+            <li>
+              <a href="#pricing" class="nav-item">
+                <svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M12 1l3 5 6 2-4 4 1 6-6-3-6 3 1-6-4-4 6-2z"/></svg>
+                <span id="navHowTo">كيف تطلب؟</span>
+              </a>
+            </li>
+  
+            <li>
+              <a href="#contact" class="nav-item contact-item">
+                <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h16v10H7l-3 3V4zm2 2v7.2L7.2 12H18V6H6z"/>
+                </svg>
+                <span id="navContact">تواصل و أطلب الآن</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+  
+    <main>
+      <!-- HERO -->
+      <section class="container hero" id="top">
+        <div class="hero-grid">
+  
+          <aside class="hero-examples reveal">
+            <div class="examples-card">
+              <h3 id="exTitle">أمثلة لما أستطيع تنفيذه لك 👇</h3>
+              <ul>
+                <li id="ex1">تصميم منشورات بالذكاء الاصطناعي</li>
+                <li id="ex2">كتابة نصوص إعلانية جذابة</li>
+                <li id="ex3">أفكار محتوى لحسابات السوشال</li>
+                <li id="ex4">تلخيص ملفات PDF كبيرة</li>
+                <li id="ex5">مساعدة في رسائل رسمية وسيرة ذاتية</li>
+              </ul>
+            </div>
+          </aside>
+  
+          <div class="hero-right">
+            <div class="badge reveal">
+              <span class="badge-dot"></span>
+              <span id="badgeText">جاهز لتنفيذ طلباتك خلال 24 ساعة</span>
+            </div>
+  
+            <h1 class="reveal">
+              <span id="titleMain">خلّي الذكاء الاصطناعي يشتغل عنك</span>
+              <span class="gradient-text" id="titleSub">واحنا ندير كل شيء.</span>
+            </h1>
+  
+            <p class="reveal" id="heroDesc">
+              أقدّم لك خدمات احترافية تعتمد على أحدث تقنيات الذكاء الاصطناعي،
+              كتابة محتوى، تصميم صور، إنشاء بوتات، تلخيص ملفات، والمزيد
+              بسرعة وجودة عالية.
+            </p>
+  
+            <div class="hero-buttons reveal">
+              <a href="https://wa.me/966552540672" class="btn btn-primary" id="btnWatsapp" target="_blank" rel="noopener">
+                تواصل مباشر عبر واتساب
+              </a>
+  
+              <a href="#services" class="btn btn-outline" id="btnService">
+                عرض جميع الخدمات
+              </a>
+            </div>
+          </div>
+  
+        </div>
+      </section>
+  
+      <!-- SERVICES -->
+      <section id="services">
+        <div class="container">
+          <h2 class="section-title" id="servicesTitle">الخدمات المتاحة</h2>
+          <p class="section-subtitle" id="servicesSubtitle">
+            اختر الخدمة التي تناسب مشروعك، أو اطلب خدمة مخصّصة يتم تنفيذها خصيصاً لك.
+          </p>
+  
+          <div class="services-grid">
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a1 1 0 0 1 1 1v13.5a1 1 0 0 1-1.29.96L12 16.76l-6.71 1.7A1 1 0 0 1 4 17.5V4a1 1 0 0 1 1-1zm1 3v2h12V6H6zm0 4v2h8v-2H6z"/></svg>
+              </div>
+              <h3 id="s1Title">كتابة المحتوى بالذكاء الاصطناعي</h3>
+              <p id="s1Desc">نصوص إعلانية، بوستات سوشال ميديا، وصف منتجات ومقالات جاهزة للنشر بأسلوب جذاب ومتوافق مع جمهورك.</p>
+              <span class="service-tag" id="s1Tag">مثالي للمتاجر والحسابات التجارية</span>
+            </div>
+  
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.75V18a2 2 0 0 0 2 2h1v2h2v-2h1a2 2 0 0 0 2-2v-3.25A7 7 0 0 0 12 2zm0 2a5 5 0 0 1 3 9.1V18h-6v-4.9A5 5 0 0 1 12 4z"/></svg>
+              </div>
+              <h3 id="s2Title">توليد أفكار محتوى مبتكرة</h3>
+              <p id="s2Desc">خطط محتوى أسبوعية أو شهرية كاملة مع عناوين، أفكار فيديوهات، واستراتيجيات نشر تناسب مجالك وجمهورك.</p>
+              <span class="service-tag" id="s2Tag">مناسب للإنستغرام وتيك توك</span>
+            </div>
+  
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm2 0v8l3-3 3 4 4-5 2 3V5H6z"/></svg>
+              </div>
+              <h3 id="s3Title">تصميم صور ومنشورات بالذكاء الاصطناعي</h3>
+              <p id="s3Desc">صور إعلانية، بانرات ومنشورات سوشال ميديا بتصاميم مميزة وفريدة جاهزة للنشر مباشرة على حساباتك.</p>
+              <span class="service-tag" id="s3Tag">دقة عالية وجاهزة للنشر</span>
+            </div>
+  
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v2h3a2 2 0 0 1 2 2v7h-2v5H7v-5H5V6a2 2 0 0 1 2-2h3V2zm-1 6a1.5 1.5 0 1 0 0 3h.01A1.5 1.5 0 0 0 9 8zm6 0a1.5 1.5 0 1 0 0 3h.01A1.5 1.5 0 0 0 15 8z"/></svg>
+              </div>
+              <h3 id="s4Title">إنشاء بوتات وخدمات آلية</h3>
+              <p id="s4Desc">إعداد ردود جاهزة وقوالب محادثة وأدوات بسيطة تساعدك في خدمة عملائك بسرعة وعلى مدار الساعة.</p>
+              <span class="service-tag" id="s4Tag">مثالي للمشاريع الناشئة</span>
+            </div>
+  
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14l-5-3-5 3-5-3V5a2 2 0 0 1 2-2zm2 4v2h6V7H9zm0 4v2h4v-2H9z"/></svg>
+              </div>
+              <h3 id="s5Title">تلخيص وترتيب الملفات</h3>
+              <p id="s5Desc">تلخيص ملفات PDF أو Word طويلة إلى نقاط مرتبة وواضحة، مع إمكانية تجهيزها على شكل ملخصات للمذاكرة.</p>
+              <span class="service-tag" id="s5Tag">مفيد للطلاب وصنّاع الدورات</span>
+            </div>
+  
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14H5V5a2 2 0 0 1 2-2zm3 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 8.5c.5-1.7 2-2.5 3.5-2.5s3 .8 3.5 2.5V17h-7v-2.5zM13 8h4v2h-4V8zm0 4h4v2h-4v-2z"/></svg>
+              </div>
+              <h3 id="s6Title">إنشاء سيرة ذاتية احترافية</h3>
+              <p id="s6Desc">تصميم سيرة ذاتية جذابة بصياغة احترافية تعكس مهاراتك وخبراتك وتزيد فرص قبولك في الوظائف.</p>
+              <span class="service-tag" id="s6Tag">مناسب للطلاب والباحثين عن عمل</span>
+            </div>
+  
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1l-8 5-8-5V5zm0 4.5 8 5 8-5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9.5z"/></svg>
+              </div>
+              <h3 id="s7Title">إنشاء خطاب تقديم احترافي</h3>
+              <p id="s7Desc">كتابة Cover Letter مخصص لكل وظيفة، يشرح نقاط قوتك ويكمل سيرتك الذاتية بأسلوب مقنع ومحترف.</p>
+              <span class="service-tag" id="s7Tag">مناسب للتقديمات الوظيفية</span>
+            </div>
+  
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v2H5V4zm0 4h8v2H5V8zm0 4h6v2H5v-2zm11.5-1 3.5 3.5-4.5 4.5H15v-2.5l4.5-4.5L16.5 11z"/></svg>
+              </div>
+              <h3 id="s8Title">تدقيق لغوي وتحسين الأسلوب</h3>
+              <p id="s8Desc">مراجعة النصوص العربية والإنجليزية وتصحيح الأخطاء اللغوية والإملائية، مع تحسين الأسلوب ليظهر بشكل احترافي.</p>
+              <span class="service-tag" id="s8Tag">مفيد للأبحاث والمقالات والكتب</span>
+            </div>
+  
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h7l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm7 1.5V9h4.5L13 4.5zM8 12h3v2H8v-2zm0 3h5v2H8v-2z"/></svg>
+              </div>
+              <h3 id="s9Title">تحويل وتنسيق ملفات PDF وWord</h3>
+              <p id="s9Desc">تحويل وتنظيف وترتيب الملفات بين PDF وWord مع الحفاظ على الشكل والمحتوى قدر الإمكان.</p>
+              <span class="service-tag" id="s9Tag">مناسب للطلاب وأصحاب المكاتب</span>
+            </div>
+  
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 9.5 8H3l5.2 3.8L6.5 18 12 14.5 17.5 18l-1.7-6.2L21 8h-6.5L12 2z"/></svg>
+              </div>
+              <h3 id="s10Title">تصميم شعار بالذكاء الاصطناعي</h3>
+              <p id="s10Desc">تصميم لوجو بسيط وواضح يعكس هوية مشروعك، مع إمكانية تعديل أكثر من نسخة حتى تصل للشكل المناسب لك.</p>
+              <span class="service-tag" id="s10Tag">مناسب للمشاريع والمتاجر الجديدة</span>
+            </div>
+  
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h2v18H5V3zm6 6h2v12h-2V9zm6-4h2v16h-2V5z"/></svg>
+              </div>
+              <h3 id="s11Title">تحليل بيانات وتقارير مبسّطة</h3>
+              <p id="s11Desc">قراءة جداول البيانات واستخراج أهم الأرقام والنتائج في تقارير قصيرة وسهلة الفهم تدعم قراراتك.</p>
+              <span class="service-tag" id="s11Tag">مفيد لرواد الأعمال والطلاب</span>
+            </div>
+  
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 1 1-6 0V6a3 3 0 0 1 3-3zm-5 8a1 1 0 0 1 2 0 5 5 0 0 0 10 0 1 1 0 1 1 2 0 7 7 0 0 1-6 6.92V21h-2v-3.08A7 7 0 0 1 7 11z"/></svg>
+              </div>
+              <h3 id="s12Title">تفريغ صوتي وتلخيص المحتوى</h3>
+              <p id="s12Desc">تفريغ المحاضرات والمقابلات والاجتماعات إلى نص، مع إمكانية تلخيص أهم النقاط في صفحة واحدة.</p>
+              <span class="service-tag" id="s12Tag">ممتاز للمحاضرات والاجتماعات</span>
+            </div>
+  
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2 3 7v10l7 5 7-5V7l-7-5zm0 2.3 5 3.5v7.4l-5 3.5-5-3.5V7.8l5-3.5zM9 9h2v3h3v2h-3v3H9v-3H6v-2h3V9z"/></svg>
+              </div>
+              <h3 id="s13Title">خدمات مخصّصة حسب طلبك</h3>
+              <p id="s13Desc">عندك فكرة خاصة أو مشروع مختلف وتحتاج حلول بالذكاء الاصطناعي؟ نجهّز لك خدمة مخصّصة تناسب احتياجك بالضبط.</p>
+              <span class="service-tag" id="s13Tag">تواصل لوضع خطة خاصة</span>
+            </div>
+  
+          </div>
+        </div>
+      </section>
+  
+      <!-- PRICING / HOW IT WORKS -->
+      <section id="pricing">
+        <div class="container">
+          <h2 class="section-title" id="pricingTitle">طريقة العمل وطلب الخدمة</h2>
+          <p class="section-subtitle" id="pricingSubtitle">
+            بدل الباقات الجاهزة، كل مشروع يتم تسعيره بشكل منفصل حسب حجم العمل والتفاصيل المطلوبة.
+          </p>
+  
+          <div class="pricing-grid">
+            <div class="pricing-card">
+              <div class="pricing-title" id="p1Title">1) أرسل تفاصيل طلبك</div>
+              <div class="pricing-note" id="p1Note1">اشرح باختصار:</div>
+              <ul class="pricing-features">
+                <li id="p1L1">نوع الخدمة (كتابة محتوى، تصميم صور، تلخيص، أفكار محتوى…)</li>
+                <li id="p1L2">اللغة المطلوبة (عربي / إنجليزي)</li>
+                <li id="p1L3">الكمية أو عدد القطع المطلوبة</li>
+                <li id="p1L4">موعد التسليم المرغوب إن وجد</li>
+              </ul>
+              <p class="pricing-note" id="p1Note2">يمكنك إرسال التفاصيل عبر واتساب أو نموذج التواصل في الأسفل.</p>
+            </div>
+  
+            <div class="pricing-card featured">
+              <div class="pricing-badge" id="p2Badge">خطوة مهمة</div>
+              <div class="pricing-title" id="p2Title">2) تستلم عرض السعر والوقت</div>
+              <div class="pricing-note" id="p2Note1">بعد مراجعة طلبك، سيتم إرسال:</div>
+              <ul class="pricing-features">
+                <li id="p2L1">سعر تقريبي أو نهائي للعمل المطلوب</li>
+                <li id="p2L2">مدة التنفيذ المتوقعة</li>
+                <li id="p2L3">أي أسئلة أو توضيحات إضافية عند الحاجة</li>
+              </ul>
+              <p class="pricing-note" id="p2Note2">يمكنك تعديل الطلب قبل تأكيد التنفيذ للوصول لما يناسب ميزانيتك.</p>
+            </div>
+  
+            <div class="pricing-card">
+              <div class="pricing-title" id="p3Title">3) بدء التنفيذ والمتابعة</div>
+              <div class="pricing-note" id="p3Note1">بعد الموافقة على السعر</div>
+              <ul class="pricing-features">
+                <li id="p3L1">يتم بدء العمل حسب المتفق عليه</li>
+                <li id="p3L2">إرسال نسخة أولية للمراجعة</li>
+                <li id="p3L3">تنفيذ التعديلات المطلوبة للوصول لنتيجة ترضيك</li>
+              </ul>
+              <p class="pricing-note" id="p3Note2">الهدف هو تقديم خدمة مريحة وواضحة بدون الالتزام بباقات ثابتة</p>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="container">
+          <h2 class="section-title" id="contactTitle">خطوات الطلب</h2>
+  
+          <div class="order-steps">
+            <div class="order-step"><span id="step1">1) اختر نوع الخدمة</span></div>
+            <div class="order-step"><span id="step2">2) اكتب التفاصيل</span></div>
+            <div class="order-step"><span id="step3">3) استلم عرض السعر</span></div>
+            <div class="order-step"><span id="step4">4) بدء التنفيذ</span></div>
+          </div>
+  
+          <p class="section-subtitle" id="contactSubtitle">
+            اكتب طلبك بشكل مختصر وسأرد عليك بأسرع وقت ممكن مع تفاصيل السعر والوقت المناسب لك.
+          </p>
+  
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="contact-highlight" id="contactVia">يمكنك التواصل عبر:</div>
+  
+              <p><span id="waLabel">📱 واتساب:</span>
+                <strong><a href="https://wa.me/966552540672" target="_blank" rel="noopener">+966 55 254 0672</a></strong>
+              </p>
+  
+              <p><span id="igLabel">📷 إنستغرام:</span>
+                <strong><a href="https://www.instagram.com/ai_mode01?igsh=MWl4emFnMzdibG8zZw%3D%3D&utm_source=qr" target="_blank" rel="noopener">@ai_mode01</a></strong>
+              </p>
+  
+              <p><span id="mailLabel">📩 البريد الإلكتروني:</span>
+                <strong><a href="mailto:fw345fr@gmail.com">fw345fr@gmail.com</a></strong>
+              </p>
+  
+              <br />
+              <p id="sendExampleTitle">أرسل تفاصيل طلبك مثلاً:</p>
+              <ul style="margin-top:8px; padding-right:16px; font-size:0.9rem; color:#cbd5f5;">
+                <li id="sendEx1">نوع الخدمة (مثال: تصميم منشورات بالذكاء الاصطناعي)</li>
+                <li id="sendEx2">الكمية أو عدد القطع المطلوبة</li>
+                <li id="sendEx3">اللغة المطلوبة (عربي / إنجليزي)</li>
+                <li id="sendEx4">موعد التسليم المرغوب إن وجد</li>
+              </ul>
+            </div>
+  
+            <div>
+              <form id="contact-form">
+                <div>
+                  <label for="name" id="lblName">الاسم الكامل</label>
+                  <input id="name" name="name" type="text" placeholder="اكتب اسمك هنا" required />
+                </div>
+  
+                <div>
+                  <label for="email" id="lblEmail">بريدك الإلكتروني</label>
+                  <input id="email" name="email" type="email" placeholder="example@email.com" required />
+                </div>
+  
+                <div>
+                  <label for="service" id="lblService">نوع الخدمة المطلوبة</label>
+                  <input id="service" name="service" type="text" placeholder="مثال: تصميم منشورات بالذكاء الاصطناعي" required />
+                </div>
+  
+                <div>
+                  <label for="message" id="lblMessage">التفاصيل</label>
+                  <textarea id="message" name="message" placeholder="اكتب تفاصيل طلبك هنا" required></textarea>
+                </div>
+  
+                <button type="submit" id="form-submit" class="btn btn-primary" style="margin-top:4px;">
+                  <span id="btnSubmitText">إرسال الطلب</span>
+                </button>
+  
+                <p id="form-status" class="form-status"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  
+    <!-- FOOTER -->
+    <footer>
+      <div class="container footer-inner">
+        <div id="footerRights">©️ <span id="year"></span> جميع الحقوق محفوظة – مشروع خدمات الذكاء الاصطناعي.</div>
+  
+        <div class="footer-social">
+          <a href="https://www.instagram.com/ai_mode01" target="_blank" rel="noopener" id="footerInsta">INSTA</a>
+          <a href="https://wa.me/966552540672" target="_blank" rel="noopener" id="footerWhatsapp">WHATSAPP</a>
+        </div>
+      </div>
+    </footer>
+  
+    <!-- SCRIPTS -->
+    <script>
+      // تحديث سنة الحقوق
+      const yearSpan = document.getElementById("year");
+      if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+  
+      // سكرول ناعم للروابط الداخلية
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('href');
+          const target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+  
+      // Reveal
+      const revealEls = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => io.observe(el));
+    </script>
+  
+    <script>
+      // نموذج التواصل AJAX + Formspree
+      const form = document.getElementById("contact-form");
+      const status = document.getElementById("form-status");
+      const submitBtn = document.getElementById("form-submit");
+  
+      if (form) {
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+  
+          status.textContent = currentLang === "ar" ? "يتم إرسال طلبك..." : "Sending your request...";
+          status.className = "form-status";
+          submitBtn.disabled = true;
+  
+          const data = new FormData(form);
+  
+          try {
+            const response = await fetch("https://formspree.io/f/mzznkgqk", {
+              method: "POST",
+              body: data,
+              headers: { "Accept": "application/json" }
+            });
+  
+            if (response.ok) {
+              status.textContent = currentLang === "ar"
+                ? "تم استلام الرسالة بنجاح، سأرد عليك قريبًا 👌"
+                : "Message received successfully. I’ll get back to you soon 👌";
+              status.className = "form-status success";
+              form.reset();
+            } else {
+              status.textContent = currentLang === "ar"
+                ? "حدث خطأ، يرجى المحاولة لاحقًا."
+                : "An error occurred. Please try again later.";
+              status.className = "form-status error";
+            }
+          } catch (error) {
+            status.textContent = currentLang === "ar"
+              ? "تعذر إرسال الرسالة، تأكد من اتصالك بالإنترنت."
+              : "Couldn’t send the message. Please check your internet connection.";
+            status.className = "form-status error";
+          } finally {
+            submitBtn.disabled = false;
+          }
+        });
+      }
+    </script>
+  
+    <script>
+      // ===== Language Toggle (Full Site) =====
+      let currentLang = "ar";
+  
+      // (1) نصوص العناصر حسب ID
+      const translations = {
+        ar: {
+          navServices: "الخدمات",
+          navHowTo: "كيف تطلب؟",
+          navContact: "تواصل و أطلب الآن",
+          navInstagramText: "Instagram",
+  
+          exTitle: "أمثلة لما أستطيع تنفيذه لك 👇",
+          ex1: "تصميم منشورات بالذكاء الاصطناعي",
+          ex2: "كتابة نصوص إعلانية جذابة",
+          ex3: "أفكار محتوى لحسابات السوشال",
+          ex4: "تلخيص ملفات PDF كبيرة",
+          ex5: "مساعدة في رسائل رسمية وسيرة ذاتية",
+  
+          badgeText: "جاهز لتنفيذ طلباتك خلال 24 ساعة",
+          titleMain: "خلّي الذكاء الاصطناعي يشتغل عنك",
+          titleSub: "واحنا ندير كل شيء.",
+          heroDesc: "أقدّم لك خدمات احترافية تعتمد على أحدث تقنيات الذكاء الاصطناعي، كتابة محتوى، تصميم صور، إنشاء بوتات، تلخيص ملفات، والمزيد بسرعة وجودة عالية.",
+          btnWatsapp: "تواصل مباشر عبر واتساب",
+          btnService: "عرض جميع الخدمات",
+  
+          servicesTitle: "الخدمات المتاحة",
+          servicesSubtitle: "اختر الخدمة التي تناسب مشروعك، أو اطلب خدمة مخصّصة يتم تنفيذها خصيصاً لك.",
+  
+          s1Title: "كتابة المحتوى بالذكاء الاصطناعي",
+          s1Desc: "نصوص إعلانية، بوستات سوشال ميديا، وصف منتجات ومقالات جاهزة للنشر بأسلوب جذاب ومتوافق مع جمهورك.",
+          s1Tag: "مثالي للمتاجر والحسابات التجارية",
+  
+          s2Title: "توليد أفكار محتوى مبتكرة",
+          s2Desc: "خطط محتوى أسبوعية أو شهرية كاملة مع عناوين، أفكار فيديوهات، واستراتيجيات نشر تناسب مجالك وجمهورك.",
+          s2Tag: "مناسب للإنستغرام وتيك توك",
+  
+          s3Title: "تصميم صور ومنشورات بالذكاء الاصطناعي",
+          s3Desc: "صور إعلانية، بانرات ومنشورات سوشال ميديا بتصاميم مميزة وفريدة جاهزة للنشر مباشرة على حساباتك.",
+          s3Tag: "دقة عالية وجاهزة للنشر",
+  
+          s4Title: "إنشاء بوتات وخدمات آلية",
+          s4Desc: "إعداد ردود جاهزة وقوالب محادثة وأدوات بسيطة تساعدك في خدمة عملائك بسرعة وعلى مدار الساعة.",
+          s4Tag: "مثالي للمشاريع الناشئة",
+  
+          s5Title: "تلخيص وترتيب الملفات",
+          s5Desc: "تلخيص ملفات PDF أو Word طويلة إلى نقاط مرتبة وواضحة، مع إمكانية تجهيزها على شكل ملخصات للمذاكرة.",
+          s5Tag: "مفيد للطلاب وصنّاع الدورات",
+  
+          s6Title: "إنشاء سيرة ذاتية احترافية",
+          s6Desc: "تصميم سيرة ذاتية جذابة بصياغة احترافية تعكس مهاراتك وخبراتك وتزيد فرص قبولك في الوظائف.",
+          s6Tag: "مناسب للطلاب والباحثين عن عمل",
+  
+          s7Title: "إنشاء خطاب تقديم احترافي",
+          s7Desc: "كتابة Cover Letter مخصص لكل وظيفة، يشرح نقاط قوتك ويكمل سيرتك الذاتية بأسلوب مقنع ومحترف.",
+          s7Tag: "مناسب للتقديمات الوظيفية",
+  
+          s8Title: "تدقيق لغوي وتحسين الأسلوب",
+          s8Desc: "مراجعة النصوص العربية والإنجليزية وتصحيح الأخطاء اللغوية والإملائية، مع تحسين الأسلوب ليظهر بشكل احترافي.",
+          s8Tag: "مفيد للأبحاث والمقالات والكتب",
+  
+          s9Title: "تحويل وتنسيق ملفات PDF وWord",
+          s9Desc: "تحويل وتنظيف وترتيب الملفات بين PDF وWord مع الحفاظ على الشكل والمحتوى قدر الإمكان.",
+          s9Tag: "مناسب للطلاب وأصحاب المكاتب",
+  
+          s10Title: "تصميم شعار بالذكاء الاصطناعي",
+          s10Desc: "تصميم لوجو بسيط وواضح يعكس هوية مشروعك، مع إمكانية تعديل أكثر من نسخة حتى تصل للشكل المناسب لك.",
+          s10Tag: "مناسب للمشاريع والمتاجر الجديدة",
+  
+          s11Title: "تحليل بيانات وتقارير مبسّطة",
+          s11Desc: "قراءة جداول البيانات واستخراج أهم الأرقام والنتائج في تقارير قصيرة وسهلة الفهم تدعم قراراتك.",
+          s11Tag: "مفيد لرواد الأعمال والطلاب",
+  
+          s12Title: "تفريغ صوتي وتلخيص المحتوى",
+          s12Desc: "تفريغ المحاضرات والمقابلات والاجتماعات إلى نص، مع إمكانية تلخيص أهم النقاط في صفحة واحدة.",
+          s12Tag: "ممتاز للمحاضرات والاجتماعات",
+  
+          s13Title: "خدمات مخصّصة حسب طلبك",
+          s13Desc: "عندك فكرة خاصة أو مشروع مختلف وتحتاج حلول بالذكاء الاصطناعي؟ نجهّز لك خدمة مخصّصة تناسب احتياجك بالضبط.",
+          s13Tag: "تواصل لوضع خطة خاصة",
+  
+          pricingTitle: "طريقة العمل وطلب الخدمة",
+          pricingSubtitle: "بدل الباقات الجاهزة، كل مشروع يتم تسعيره بشكل منفصل حسب حجم العمل والتفاصيل المطلوبة.",
+  
+          p1Title: "1) أرسل تفاصيل طلبك",
+          p1Note1: "اشرح باختصار:",
+          p1L1: "نوع الخدمة (كتابة محتوى، تصميم صور، تلخيص، أفكار محتوى…)",
+          p1L2: "اللغة المطلوبة (عربي / إنجليزي)",
+          p1L3: "الكمية أو عدد القطع المطلوبة",
+          p1L4: "موعد التسليم المرغوب إن وجد",
+          p1Note2: "يمكنك إرسال التفاصيل عبر واتساب أو نموذج التواصل في الأسفل.",
+  
+          p2Badge: "خطوة مهمة",
+          p2Title: "2) تستلم عرض السعر والوقت",
+          p2Note1: "بعد مراجعة طلبك، سيتم إرسال:",
+          p2L1: "سعر تقريبي أو نهائي للعمل المطلوب",
+          p2L2: "مدة التنفيذ المتوقعة",
+          p2L3: "أي أسئلة أو توضيحات إضافية عند الحاجة",
+          p2Note2: "يمكنك تعديل الطلب قبل تأكيد التنفيذ للوصول لما يناسب ميزانيتك.",
+  
+          p3Title: "3) بدء التنفيذ والمتابعة",
+          p3Note1: "بعد الموافقة على السعر",
+          p3L1: "يتم بدء العمل حسب المتفق عليه",
+          p3L2: "إرسال نسخة أولية للمراجعة",
+          p3L3: "تنفيذ التعديلات المطلوبة للوصول لنتيجة ترضيك",
+          p3Note2: "الهدف هو تقديم خدمة مريحة وواضحة بدون الالتزام بباقات ثابتة",
+  
+          contactTitle: "خطوات الطلب",
+          step1: "1) اختر نوع الخدمة",
+          step2: "2) اكتب التفاصيل",
+          step3: "3) استلم عرض السعر",
+          step4: "4) بدء التنفيذ",
+          contactSubtitle: "اكتب طلبك بشكل مختصر وسأرد عليك بأسرع وقت ممكن مع تفاصيل السعر والوقت المناسب لك.",
+          contactVia: "يمكنك التواصل عبر:",
+          waLabel: "📱 واتساب:",
+          igLabel: "📷 إنستغرام:",
+          mailLabel: "📩 البريد الإلكتروني:",
+          sendExampleTitle: "أرسل تفاصيل طلبك مثلاً:",
+          sendEx1: "نوع الخدمة (مثال: تصميم منشورات بالذكاء الاصطناعي)",
+          sendEx2: "الكمية أو عدد القطع المطلوبة",
+          sendEx3: "اللغة المطلوبة (عربي / إنجليزي)",
+          sendEx4: "موعد التسليم المرغوب إن وجد",
+  
+          lblName: "الاسم الكامل",
+          lblEmail: "بريدك الإلكتروني",
+          lblService: "نوع الخدمة المطلوبة",
+          lblMessage: "التفاصيل",
+          btnSubmitText: "إرسال الطلب",
+  
+          footerRights: "©️ YEAR جميع الحقوق محفوظة – مشروع خدمات الذكاء الاصطناعي."
+        },
+  
+        en: {
+          navServices: "Services",
+          navHowTo: "How to order?",
+          navContact: "Contact & Order Now",
+          navInstagramText: "Instagram",
+  
+          exTitle: "Examples I Can Deliver for You 👇",
+          ex1: "AI-powered social media post design",
+          ex2: "Writing compelling ad copy",
+          ex3: "Content ideas for social media accounts",
+          ex4: "Summarizing large PDF files",
+          ex5: "Help with formal letters & CVs",
+  
+          badgeText: "Ready to deliver within 24 hours",
+          titleMain: "Let AI work for you",
+          titleSub: "and we handle everything.",
+          heroDesc: "I provide professional services powered by the latest AI technologies: content writing, image design, bot setup, file summarization, and more — fast and high-quality.",
+          btnWatsapp: "Chat on WhatsApp",
+          btnService: "View all services",
+  
+          servicesTitle: "Available Services",
+          servicesSubtitle: "Choose the service that fits your project, or request a custom service tailored for you.",
+  
+          s1Title: "AI Content Writing",
+          s1Desc: "Ad copy, social media posts, product descriptions, and articles ready to publish — engaging and audience-friendly.",
+          s1Tag: "Great for stores & businesses",
+  
+          s2Title: "Creative Content Ideas",
+          s2Desc: "Weekly/monthly content plans with titles, video ideas, and posting strategies tailored to your niche and audience.",
+          s2Tag: "Perfect for Instagram & TikTok",
+  
+          s3Title: "AI Image & Post Design",
+          s3Desc: "Ads, banners, and social media posts with unique designs — ready to publish on your accounts.",
+          s3Tag: "High resolution, publish-ready",
+  
+          s4Title: "Bots & Automation",
+          s4Desc: "Quick replies, chat templates, and simple tools to support your customers 24/7.",
+          s4Tag: "Ideal for startups",
+  
+          s5Title: "File Summaries & Organization",
+          s5Desc: "Summarize long PDF/Word files into clear bullet points, including study-friendly notes if needed.",
+          s5Tag: "Helpful for students & course creators",
+  
+          s6Title: "Professional CV Creation",
+          s6Desc: "A clean, attractive CV written professionally to highlight your skills and boost your job chances.",
+          s6Tag: "For students & job seekers",
+  
+          s7Title: "Cover Letter Writing",
+          s7Desc: "A tailored cover letter for each job application — persuasive and professional.",
+          s7Tag: "For job applications",
+  
+          s8Title: "Proofreading & Style Improvement",
+          s8Desc: "Arabic/English proofreading with grammar fixes and style enhancement for a polished result.",
+          s8Tag: "Great for research & articles",
+  
+          s9Title: "PDF / Word Conversion & Formatting",
+          s9Desc: "Convert and clean files between PDF and Word while preserving layout as much as possible.",
+          s9Tag: "For students & offices",
+  
+          s10Title: "AI Logo Design",
+          s10Desc: "A simple, clear logo that matches your brand identity, with revisions until it fits your taste.",
+          s10Tag: "For new brands & stores",
+  
+          s11Title: "Data Analysis & Simple Reports",
+          s11Desc: "Extract key numbers and insights from spreadsheets into short, easy-to-read reports.",
+          s11Tag: "For founders & students",
+  
+          s12Title: "Audio Transcription & Summaries",
+          s12Desc: "Turn lectures/meetings into text, and optionally summarize key points on one page.",
+          s12Tag: "Great for lectures & meetings",
+  
+          s13Title: "Custom Services",
+          s13Desc: "Have a special idea or different project? We can build a custom AI service that fits your exact needs.",
+          s13Tag: "Contact to plan it",
+  
+          pricingTitle: "How It Works",
+          pricingSubtitle: "No fixed packages: each project is priced individually based on scope and details.",
+  
+          p1Title: "1) Send your request details",
+          p1Note1: "Briefly explain:",
+          p1L1: "Service type (content, design, summaries, ideas…)",
+          p1L2: "Required language (Arabic / English)",
+          p1L3: "Quantity / number of items",
+          p1L4: "Preferred deadline (if any)",
+          p1Note2: "Send details via WhatsApp or the contact form below.",
+  
+          p2Badge: "Important step",
+          p2Title: "2) Receive price & timeline",
+          p2Note1: "After reviewing your request, you’ll receive:",
+          p2L1: "An estimated or final price",
+          p2L2: "Expected delivery time",
+          p2L3: "Any questions/clarifications if needed",
+          p2Note2: "You can adjust the request before confirmation to fit your budget.",
+  
+          p3Title: "3) Start & follow-up",
+          p3Note1: "After price approval",
+          p3L1: "Work starts as agreed",
+          p3L2: "A first draft is sent for review",
+          p3L3: "Revisions are applied until you’re satisfied",
+          p3Note2: "The goal is a clear, comfortable service without fixed packages.",
+  
+          contactTitle: "Order Steps",
+          step1: "1) Choose a service",
+          step2: "2) Write details",
+          step3: "3) Get a quote",
+          step4: "4) Start delivery",
+          contactSubtitle: "Write a short request and I’ll reply ASAP with pricing and the best timeline for you.",
+          contactVia: "You can reach me via:",
+          waLabel: "📱 WhatsApp:",
+          igLabel: "📷 Instagram:",
+          mailLabel: "📩 Email:",
+          sendExampleTitle: "Send your request details, for example:",
+          sendEx1: "Service type (e.g., AI post design)",
+          sendEx2: "Quantity / number of items",
+          sendEx3: "Required language (Arabic / English)",
+          sendEx4: "Preferred deadline (if any)",
+  
+          lblName: "Full name",
+          lblEmail: "Your email",
+          lblService: "Requested service",
+          lblMessage: "Details",
+          btnSubmitText: "Send request",
+  
+          footerRights: "©️ YEAR All rights reserved — AI Services Project."
+        }
+      };
+  
+      // (2) Placeholders (نترجمها منفصلة لأن input/textarea ما بتترجم بـ textContent)
+      const placeholders = {
+        ar: {
+          name: "اكتب اسمك هنا",
+          email: "example@email.com",
+          service: "مثال: تصميم منشورات بالذكاء الاصطناعي",
+          message: "اكتب تفاصيل طلبك هنا"
+        },
+        en: {
+          name: "Type your name here",
+          email: "example@email.com",
+          service: "Example: AI social post design",
+          message: "Write your request details here"
+        }
+      };
+  
+      function applyLanguage(lang) {
+        // نصوص IDs
+        Object.keys(translations[lang]).forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+  
+          // footer حقوق فيه YEAR مكان السنة
+          if (id === "footerRights") {
+            const year = (document.getElementById("year")?.textContent) || new Date().getFullYear();
+            el.textContent = translations[lang][id].replace("YEAR", year);
+            return;
+          }
+  
+          el.textContent = translations[lang][id];
+        });
+  
+        // Placeholders
+        const ph = placeholders[lang];
+        const nameEl = document.getElementById("name");
+        const emailEl = document.getElementById("email");
+        const serviceEl = document.getElementById("service");
+        const msgEl = document.getElementById("message");
+  
+        if (nameEl) nameEl.placeholder = ph.name;
+        if (emailEl) emailEl.placeholder = ph.email;
+        if (serviceEl) serviceEl.placeholder = ph.service;
+        if (msgEl) msgEl.placeholder = ph.message;
+  
+        // اتجاه الصفحة
+        document.documentElement.lang = lang;
+        document.body.dir = (lang === "ar") ? "rtl" : "ltr";
+      }
+  
+      document.getElementById("langToggle").addEventListener("click", () => {
+        currentLang = (currentLang === "ar") ? "en" : "ar";
+        applyLanguage(currentLang);
+        document.getElementById("langToggle").textContent = (currentLang === "ar") ? "EN" : "AR";
+      });
+  
+      // افتراضي عربي
+      applyLanguage("ar");
+    </script>
+  </body>
+</html>
